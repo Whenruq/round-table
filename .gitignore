@@ -1,0 +1,11 @@
+# Key material must never be committed
+keybase/
+.devkey-password
+*.key
+*.mnemonic
+
+# Local tooling / build artifacts
+bin/
+gno-src/
+rpc-proxy.log
+*.log
