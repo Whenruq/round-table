@@ -21,17 +21,32 @@ the circle's state on gnoweb.
    recipient and the round advances. After the last round the circle is
    complete.
 
+## Rules the realm enforces
+
+- The pot always equals the fixed contribution times the number of members.
+- Every member receives the pot exactly once per circle.
+- Payout only happens after every member has paid that round.
+- Only members can contribute; double payment in a round is rejected, and
+  the sent amount must match the contribution exactly.
+- State is updated before any coins leave the realm.
+
 ## Status
 
 - [x] Toolchain + dev wallet + deploy-path smoke test (30 Nov 2026)
-- [ ] Realm implementation + tests (7–12 Dec)
-- [ ] Deploy to Onyx testnet + full-cycle demo run (12 Dec)
+- [x] Realm implementation + tests (5 Dec 2026, all tests green: full cycle,
+  double contribution, early payout, non-member, wrong amount, join rules)
+- [x] Deploy to Onyx testnet + full-cycle demo run (5 Dec 2026)
 - [ ] Demo video (14–15 Dec)
 - [ ] DoraHacks submission (16–17 Dec)
 
 ## Deployed realm
 
-_TBD — Onyx testnet (`onyx-1`), realm path `gno.land/r/<addr>/roundtable`._
+Onyx testnet (`onyx-1`): `gno.land/r/g1vrn6zg8csr363wftr4tfhw7p36erzd4zpdm4j0/roundtable`
+
+Full 3-member cycle completed on-chain on 5 Dec 2026 (create, 2 joins,
+9 contributions, 3 payouts; final state: circle Completed, every member
+received the pot once). Deploy tx:
+`WITGnk8t0y04pZINw8uSUTfXumrkhHztSAvy/+7ySM4=` (height 1644916).
 
 ## Development
 
