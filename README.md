@@ -30,6 +30,35 @@ the circle's state on gnoweb.
   the sent amount must match the contribution exactly.
 - State is updated before any coins leave the realm.
 
+## v2 hardening (weakness review, 5 Dec 2026)
+
+A review of v1 found weaknesses; v2 fixes them:
+
+- **Creator always got the first pot** (payout order was join order).
+  v2 shuffles the payout order when the circle fills, seeded by SHA-256
+  over the block height, circle ID and member list. Anyone can verify
+  the order; nobody can predict it before the circle fills.
+- **One non-payer could stall the circle forever**, locking everyone's
+  money. v2 gives every round a deadline in blocks; after it passes,
+  anyone can call `ExpireRound` to refund payers and remove defaulters.
+- **No way to abort.** v2 adds `CancelCircle` (creator only, refunds the
+  current pot).
+- **Overflow risk** from unbounded contributions. v2 caps the
+  contribution at 1e12 ugnot.
+- **Raw ugnot numbers** were hard to read. v2 renders amounts in GNOT,
+  lists who still needs to pay, shows the payout order and the deadline,
+  and emits events for indexers.
+
+Honest limits:
+
+- A member who already received the pot and then defaults cannot be
+  clawed back; expiry protects future rounds only. This is the same risk
+  as a real-world arisan.
+- Gno.land account signatures use Ed25519, which is not post-quantum.
+  v2's ordering relies on SHA-256 (preimage resistance stays around
+  128-bit against Grover's algorithm), but signature-level post-quantum
+  security is a chain property no realm can change today.
+
 ## Status
 
 - [x] Toolchain + dev wallet + deploy-path smoke test (30 Nov 2026)
@@ -41,12 +70,18 @@ the circle's state on gnoweb.
 
 ## Deployed realm
 
-Onyx testnet (`onyx-1`): `gno.land/r/g1vrn6zg8csr363wftr4tfhw7p36erzd4zpdm4j0/roundtable`
+Onyx testnet (`onyx-1`):
 
-Full 3-member cycle completed on-chain on 5 Dec 2026 (create, 2 joins,
+- v1: `gno.land/r/g1vrn6zg8csr363wftr4tfhw7p36erzd4zpdm4j0/roundtable`
+  (deploy tx `WITGnk8t0y04pZINw8uSUTfXumrkhHztSAvy/+7ySM4=`, height 1644916)
+- v2 (hardened, current): `gno.land/r/g1vrn6zg8csr363wftr4tfhw7p36erzd4zpdm4j0/roundtablev2`
+  (deploy tx `wUo3vZ4/e7RzDLTsWWYD5uioG/8xx+/9ejRlOcuQYww=`, height 1645135)
+
+Gno realms are immutable, so v2 lives at its own path. Both versions
+completed a full 3-member cycle on-chain on 5 Dec 2026 (create, 2 joins,
 9 contributions, 3 payouts; final state: circle Completed, every member
-received the pot once). Deploy tx:
-`WITGnk8t0y04pZINw8uSUTfXumrkhHztSAvy/+7ySM4=` (height 1644916).
+received the pot once). In v2 the shuffled payout order put the creator
+last, as intended.
 
 ## Development
 

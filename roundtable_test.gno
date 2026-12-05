@@ -49,7 +49,7 @@ func mustPanic(t *testing.T, name string, fn func()) {
 func TestFullCycle(cur realm, t *testing.T) {
 	reset()
 	testing.SetRealm(testing.NewUserRealm(alice))
-	id := CreateCircle(cross(cur), 100, 3)
+	id := CreateCircle(cross(cur), 100, 3, 100)
 	testing.SetRealm(testing.NewUserRealm(bob))
 	JoinCircle(cross(cur), id)
 	testing.SetRealm(testing.NewUserRealm(carol))
@@ -101,7 +101,7 @@ func TestFullCycle(cur realm, t *testing.T) {
 func TestDoubleContributePanics(cur realm, t *testing.T) {
 	reset()
 	testing.SetRealm(testing.NewUserRealm(alice))
-	id := CreateCircle(cross(cur), 100, 3)
+	id := CreateCircle(cross(cur), 100, 3, 100)
 	testing.SetRealm(testing.NewUserRealm(bob))
 	JoinCircle(cross(cur), id)
 	testing.SetRealm(testing.NewUserRealm(carol))
@@ -119,7 +119,7 @@ func TestDoubleContributePanics(cur realm, t *testing.T) {
 func TestPayoutBeforeAllPaidPanics(cur realm, t *testing.T) {
 	reset()
 	testing.SetRealm(testing.NewUserRealm(alice))
-	id := CreateCircle(cross(cur), 100, 3)
+	id := CreateCircle(cross(cur), 100, 3, 100)
 	testing.SetRealm(testing.NewUserRealm(bob))
 	JoinCircle(cross(cur), id)
 	testing.SetRealm(testing.NewUserRealm(carol))
@@ -136,7 +136,7 @@ func TestPayoutBeforeAllPaidPanics(cur realm, t *testing.T) {
 func TestNonMemberContributePanics(cur realm, t *testing.T) {
 	reset()
 	testing.SetRealm(testing.NewUserRealm(alice))
-	id := CreateCircle(cross(cur), 100, 3)
+	id := CreateCircle(cross(cur), 100, 3, 100)
 	testing.SetRealm(testing.NewUserRealm(bob))
 	JoinCircle(cross(cur), id)
 	testing.SetRealm(testing.NewUserRealm(carol))
@@ -152,7 +152,7 @@ func TestNonMemberContributePanics(cur realm, t *testing.T) {
 func TestWrongAmountPanics(cur realm, t *testing.T) {
 	reset()
 	testing.SetRealm(testing.NewUserRealm(alice))
-	id := CreateCircle(cross(cur), 100, 3)
+	id := CreateCircle(cross(cur), 100, 3, 100)
 	testing.SetRealm(testing.NewUserRealm(bob))
 	JoinCircle(cross(cur), id)
 	testing.SetRealm(testing.NewUserRealm(carol))
@@ -168,7 +168,7 @@ func TestWrongAmountPanics(cur realm, t *testing.T) {
 func TestJoinRules(cur realm, t *testing.T) {
 	reset()
 	testing.SetRealm(testing.NewUserRealm(alice))
-	id := CreateCircle(cross(cur), 100, 2)
+	id := CreateCircle(cross(cur), 100, 2, 100)
 	mustPanic(t, "duplicate join", func() {
 		JoinCircle(cross(cur), id)
 	})
@@ -184,9 +184,9 @@ func TestCreateValidation(cur realm, t *testing.T) {
 	reset()
 	testing.SetRealm(testing.NewUserRealm(alice))
 	mustPanic(t, "zero contribution", func() {
-		CreateCircle(cross(cur), 0, 3)
+		CreateCircle(cross(cur), 0, 3, 100)
 	})
 	mustPanic(t, "too few members", func() {
-		CreateCircle(cross(cur), 100, 1)
+		CreateCircle(cross(cur), 100, 1, 100)
 	})
 }
